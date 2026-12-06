@@ -26,8 +26,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build static site
-        run: npm run build
+      - name: Build static site (apps/web)
+        run: |
+          cd apps/web
+          npm ci
+          npm run build
 
       - name: Deploy to GitHub Pages (encontralar.github.io)
         env:
@@ -43,12 +46,12 @@ jobs:
           # Remover conteúdo antigo (exceto .git)
           find . -maxdepth 1 -not -name '.git' -not -name '.' -not -name '..' -exec rm -rf {} +
           
-          # Copiar build estático
-          cp -r /tmp/encontralar-web-refactor/out/* .
+          # Copiar build estático do Next.js
+          cp -r apps/web/out/* .
           
-          # Adicionar .gitignore para não versionar node_modules/.next
-          echo ".next/" > .gitignore
-          echo "node_modules/" >> .gitignore
+          # Adicionar .gitignore
+          echo "node_modules/" > .gitignore
+          echo ".next/" >> .gitignore
           echo "out/" >> .gitignore
           
           git add -A
