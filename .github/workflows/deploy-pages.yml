@@ -1,0 +1,61 @@
+name: Deploy EncontraLar to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Deploy to GitHub Pages (encontralar.github.io)
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAGES_TOKEN }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          
+          git clone https://github.com/encontralar/encontralar.github.io.git pages-repo
+          cd pages-repo
+          git checkout main
+          
+          # Remover conteúdo antigo (exceto .git)
+          find . -maxdepth 1 -not -name '.git' -not -name '.' -not -name '..' -exec rm -rf {} +
+          
+          # Copiar build estático
+          cp -r /tmp/encontralar-web-refactor/out/* .
+          
+          # Adicionar .gitignore para não versionar node_modules/.next
+          echo ".next/" > .gitignore
+          echo "node_modules/" >> .gitignore
+          echo "out/" >> .gitignore
+          
+          git add -A
+          git commit -m "deploy: build estático do EncontraLar - $(date '+%Y-%m-%d %H:%M:%S')" || echo "Nenhuma alteração para commitar"
+          git push origin main
+          cd ..
+          rm -rf pages-repo
+
+      - name: Notify deployment
+        run: echo "✅ EncontraLar deployed to https://encontralar.github.io/"
