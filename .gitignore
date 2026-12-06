@@ -1,5 +1,6 @@
 node_modules/
 .next/
+out/
 .env
 .env.local
 *.log
@@ -10,3 +11,5 @@ build/
 coverage/
 .vscode/
 .idea/
+*.tsbuildinfo
+next-env.d.ts

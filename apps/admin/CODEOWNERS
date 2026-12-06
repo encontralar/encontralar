@@ -1,0 +1,18 @@
+# CODEOWNERS — EncontraLar Admin
+
+# Donos gerais
+*                                           @lu4nn3ry @dev-frontend @dev-backend
+
+# Painel — páginas e componentes
+src/pages/                                  @dev-frontend @lu4nn3ry
+src/components/                             @dev-frontend @lu4nn3ry
+src/services/                               @dev-backend @dev-frontend
+src/store/                                  @dev-frontend @dev-backend
+
+# Testes
+tests/                                      @qa @dev-frontend
+src/**/__tests__/                           @qa @dev-frontend
+
+# Documentação
+docs/                                       @product @dev-frontend
+README.md                                   @product

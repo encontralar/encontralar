@@ -1,0 +1,19 @@
+# CODEOWNERS — EncontraLar Mobile
+
+# Donos gerais
+*                                           @lu4nn3ry @dev-mobile
+
+# App móvel — telas e componentes
+src/screens/                                @dev-mobile @lu4nn3ry
+src/components/                             @dev-mobile @lu4nn3ry
+src/services/                               @dev-mobile @lu4nn3ry
+src/store/                                  @dev-mobile @lu4nn3ry
+src/theme/                                  @design @dev-mobile
+
+# Testes
+tests/                                      @qa @dev-mobile
+e2e/                                        @qa @dev-mobile
+
+# Documentação
+docs/                                       @product @dev-mobile
+README.md                                   @product

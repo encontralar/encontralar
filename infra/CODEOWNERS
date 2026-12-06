@@ -1,0 +1,18 @@
+# CODEOWNERS — EncontraLar Infra
+
+# Donos gerais
+*                                           @lu4nn3ry @devops
+
+# Infraestrutura como código
+terraform/                                  @devops @lu4nn3ry
+docker/                                     @devops @lu4nn3ry
+
+# CI/CD
+.github/workflows/                          @devops @lu4nn3ry
+
+# Monitoramento
+monitoring/                                 @devops @lu4nn3ry
+
+# Documentação
+docs/                                       @product @devops
+README.md                                   @product

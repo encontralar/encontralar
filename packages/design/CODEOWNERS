@@ -1,0 +1,20 @@
+# CODEOWNERS — EncontraLar Design
+
+# Donos gerais
+*                                           @lu4nn3ry @design
+
+# Tokens de design
+tokens/                                     @design @lu4nn3ry
+
+# Componentes compartilhados
+components/                                 @design @lu4nn3ry
+
+# Diretrizes de UX/UI
+guidelines/                                 @design @product
+
+# Exportes / pacotes publicados
+exports/                                    @design @dev-frontend
+
+# Documentação
+docs/                                       @design @product
+README.md                                   @product

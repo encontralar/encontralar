@@ -1,0 +1,19 @@
+# CODEOWNERS — EncontraLar API
+
+# Donos gerais
+*                                           @lu4nn3ry @dev-backend
+
+# Backend — rotas, modelos, controllers
+src/routes/                                 @dev-backend @lu4nn3ry
+src/models/                                 @dev-backend @lu4nn3ry
+src/controllers/                            @dev-backend @lu4nn3ry
+src/middleware/                             @dev-backend @lu4nn3ry
+src/services/                               @dev-backend @lu4nn3ry
+
+# Testes
+tests/                                      @qa @dev-backend
+src/**/__tests__/                           @qa @dev-backend
+
+# Documentação
+docs/                                       @product @dev-backend
+README.md                                   @product
