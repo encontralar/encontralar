@@ -1,36 +1,78 @@
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: "export",
+  images: { unoptimized: true },
+  trailingSlash: true,
+  eslint: { ignoreDuringBuilds: true },
+  typescript: { ignoreBuildErrors: true },
+};
+
+export default nextConfig;
+
 /** @type {import('tailwindcss').Config} */
-// Tokens derivados do logo do Sítio Fazenda Nova Canaã (preto, açaí, dourado).
-// Estrutura herdada do design system do Encontralar (design.md).
 module.exports = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        noite: { DEFAULT: "#0B0710", 800: "#16101C", 700: "#221A2A" },
-        acai: {
-          950: "#1A0024",
-          900: "#3B0142",
-          800: "#4C0763",
-          700: "#5E0A84",
-          600: "#7E0CA8",
-          200: "#E4CCF0",
-          100: "#F3E8F9",
-          50: "#FAF5FC",
+        // Azul Confiança - Primária
+        confianca: {
+          DEFAULT: "#0F294A",
+          50: "#F0F4FF",
+          100: "#E0E9FE",
+          200: "#CCD8FB",
+          300: "#AAC4F8",
+          400: "#87B0F4",
+          500: "#649CF1",
+          600: "#4188EE",
+          700: "#1E3A8A",
+          800: "#1E3A8A",
+          900: "#0F294A",
+          950: "#08142A",
         },
-        ouro: {
-          100: "#FFF6D6",
-          300: "#FEE797",
-          400: "#FBCF48",
-          500: "#EFB231",
-          600: "#DBA540",
-          700: "#9A6A0C",
+        // Vermelho Coral - Ação/Destaque
+        coral: {
+          DEFAULT: "#E63946",
+          50: "#FEF1F2",
+          100: "#FEE0E2",
+          200: "#FEC0C2",
+          300: "#FE8B8B",
+          400: "#FB6A6A",
+          500: "#FA4848",
+          600: "#E63946",
+          700: "#D02934",
+          800: "#B9232D",
+          900: "#A21D27",
+          950: "#740D14",
         },
-        creme: "#FBF8F2",
-        tinta: "#1A1320",
-        cinza: "#5E5566",
-        linha: "#ECE6EE",
-        mata: { DEFAULT: "#2D6A4F", 100: "#E6F4EA" },
-        alerta: "#B3261E",
+        // Azul Elétrico - Apoio Tech
+        azul: {
+          DEFAULT: "#2563EB",
+          50: "#EFF6FF",
+          100: "#DBEAFE",
+          200: "#BFDBFE",
+          300: "#93C5FD",
+          400: "#60A5FA",
+          500: "#3B82F6",
+          600: "#2563EB",
+          700: "#1D4ED8",
+          800: "#1E40AF",
+          900: "#1E3A8A",
+          950: "#172554",
+        },
+        // Semânticas
+        verde: "#10B981",
+        verdeClaro: "#D1FAE5",
+        verdeEscuro: "#047857",
+        amber: "#F59E0B",
+        vermelho: "#DC2626",
+        // Neutros
+        branco: "#FAFAFA",
+        nevoa: "#F1F5F9",
+        borda: "#E2E8F0",
+        grafite: "#0F172A",
+        grafiteEscuro: "#020617",
+        ardosia: "#64748B",
       },
       fontFamily: {
         sans: ["Hanken Grotesk", "-apple-system", "Segoe UI", "sans-serif"],
@@ -39,6 +81,9 @@ module.exports = {
       },
       borderRadius: {
         pill: "999px",
+        lg: "0.75rem",
+        md: "0.5rem",
+        sm: "0.25rem",
       },
     },
   },

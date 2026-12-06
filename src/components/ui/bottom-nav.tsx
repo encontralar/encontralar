@@ -23,12 +23,12 @@ export function BottomNav() {
               href={href}
               className={clsx(
                 "flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl transition-all duration-200 active:scale-95",
-                ativo ? "text-acai-700 font-bold bg-acai-50" : "text-cinza hover:text-acai-700"
+                ativo ? "text-coral-700 font-bold bg-coral-50" : "text-cinza hover:text-coral-700"
               )}
             >
               <div className="relative w-6 h-6 flex items-center justify-center">
                 <Icon size={22} strokeWidth={ativo ? 2.5 : 1.8} />
-                {ativo && <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-ouro-500 rounded-full" />}
+                {ativo && <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-coral-500 rounded-full" />}
               </div>
               <span className="text-[10px] font-bold">{label}</span>
             </Link>

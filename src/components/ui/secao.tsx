@@ -24,7 +24,7 @@ export function Secao({
         {subtitulo && <p className="text-xs sm:text-sm text-cinza">{subtitulo}</p>}
       </div>
       {href && (
-        <Link href={href} className="text-xs sm:text-sm font-semibold text-acai-600 hover:underline flex items-center shrink-0">
+        <Link href={href} className="text-xs sm:text-sm font-semibold text-coral-600 hover:underline flex items-center shrink-0">
           {acao} <ChevronRight size={16} />
         </Link>
       )}

@@ -20,12 +20,12 @@ export default function Carrinho() {
   if (r.itens.length === 0) {
     return (
       <main className="px-4 py-20 text-center">
-        <div className="w-20 h-20 mx-auto rounded-full bg-acai-50 text-acai-600 flex items-center justify-center">
+        <div className="w-20 h-20 mx-auto rounded-full bg-coral-50 text-coral-600 flex items-center justify-center">
           <ShoppingBag size={36} />
         </div>
         <h1 className="text-xl font-black mt-4">Sua sacola está vazia</h1>
         <p className="text-sm text-cinza mt-1">Que tal começar pelo açaí batido hoje?</p>
-        <Link href="/produtos/" className="inline-flex mt-6 bg-noite text-ouro-400 font-bold text-sm px-5 py-3 rounded-xl">
+        <Link href="/produtos/" className="inline-flex mt-6 bg-confianca-900 text-coral-400 font-bold text-sm px-5 py-3 rounded-xl">
           Ver produtos
         </Link>
       </main>
@@ -43,25 +43,25 @@ export default function Carrinho() {
           {/* Frete grátis progress */}
           <div className="bg-white rounded-2xl border border-linha p-5">
             <div className="flex items-center gap-2 text-sm mb-3">
-              <Truck size={18} className="text-acai-600" />
+              <Truck size={18} className="text-coral-600" />
               {jaTemFreteGratis ? (
-                <span className="font-bold text-mata flex items-center gap-1">
-                  <ShieldCheck size={14} className="text-mata" /> Você ganhou frete grátis!
+                <span className="font-bold text-coral-700 flex items-center gap-1">
+                  <ShieldCheck size={14} className="text-coral-700" /> Você ganhou frete grátis!
                 </span>
               ) : (
                 <>
-                  <span>Faltam <b className="text-acai-700">{brl(falta)}</b> para o frete grátis</span>
+                  <span>Faltam <b className="text-coral-700">{brl(falta)}</b> para o frete grátis</span>
                 </>
               )}
             </div>
-            <div className="h-2.5 bg-acai-50 rounded-full overflow-hidden">
+            <div className="h-2.5 bg-coral-50 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-acai-600 to-ouro-400 rounded-full transition-all duration-500"
+                className="h-full bg-gradient-to-r from-coral-600 to-coral-400 rounded-full transition-all duration-500"
                 style={{ width: `${progresso}%` }}
               />
             </div>
             {jaTemFreteGratis && (
-              <p className="text-xs text-mata font-semibold mt-2 text-center">
+              <p className="text-xs text-coral-700 font-semibold mt-2 text-center">
                 Frete grátis ativado! 🎉
               </p>
             )}
@@ -71,7 +71,7 @@ export default function Carrinho() {
           <div className="bg-creme rounded-2xl border border-linha p-4">
             <div className="flex gap-2">
               <input
-                className="flex-1 bg-white border border-linha rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-acai-600 focus:ring-2 focus:ring-acai-100"
+                className="flex-1 bg-white border border-linha rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-coral-600 focus:ring-2 focus:ring-coral-100"
                 placeholder="Cupom (ex.: LAR10)"
                 value={cupom}
                 onChange={(e) => setCupom(e.target.value)}
@@ -83,7 +83,7 @@ export default function Carrinho() {
                   setAplicandoCupom(false);
                 }}
                 disabled={aplicandoCupom}
-                className="bg-noite text-ouro-400 font-bold rounded-xl shadow-sm hover:bg-acai-700 active:scale-95 disabled:opacity-50 px-4 py-3 text-sm font-semibold transition-all"
+                className="bg-confianca-900 text-coral-400 font-bold rounded-xl shadow-sm hover:bg-coral-700 active:scale-95 disabled:opacity-50 px-4 py-3 text-sm font-semibold transition-all"
               >
                 {aplicandoCupom ? <RefreshCw size={16} className="mr-1" /> : "Aplicar"}
               </button>
@@ -127,37 +127,37 @@ export default function Carrinho() {
               <dd>{brl(r.subtotal)}</dd>
             </div>
             {cupom && cupom.toUpperCase() === "LAR10" && (
-              <div className="flex justify-between text-mata font-semibold">
+              <div className="flex justify-between text-coral-700 font-semibold">
                 <dt>Cupom LAR10 (−10%)</dt>
                 <dd>− {brl(r.desconto)}</dd>
               </div>
             )}
             <div className="flex justify-between">
               <dt className="text-cinza">Entrega</dt>
-              <dd>{r.frete ? brl(r.frete) : <span className="text-mata font-bold">Grátis</span>}</dd>
+              <dd>{r.frete ? brl(r.frete) : <span className="text-coral-700 font-bold">Grátis</span>}</dd>
             </div>
           </dl>
           <div className="bg-white rounded-xl border border-linha p-3 mb-4">
             <div className="flex items-center gap-2 text-xs text-cinza">
-              <ShieldCheck size={14} className="text-acai-600" />
+              <ShieldCheck size={14} className="text-coral-600" />
               <span>Pagamento seguro e criptografado</span>
             </div>
             <div className="flex items-center gap-2 text-xs text-cinza mt-1">
-              <Tag size={14} className="text-acai-600" />
+              <Tag size={14} className="text-coral-600" />
               <span>Devolução facilitada em até 30 dias</span>
             </div>
           </div>
           <div className="flex justify-between font-black text-lg mt-4 pt-4 border-t border-linha">
             <span>Total</span>
-            <span className="text-acai-800">{brl(r.total)}</span>
+            <span className="text-coral-800">{brl(r.total)}</span>
           </div>
           <Link
             href="/checkout/"
-            className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-ouro-400 hover:bg-ouro-500 text-noite font-bold px-5 py-3.5 rounded-xl shadow-lg shadow-ouro-400/25 transition-all active:scale-95"
+            className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-coral-400 hover:bg-coral-500 text-coral-600 font-bold px-5 py-3.5 rounded-xl shadow-lg shadow-coral-400/25 transition-all active:scale-95"
           >
             Finalizar pedido <ArrowRight size={18} />
           </Link>
-          <Link href="/produtos/" className="mt-2 w-full inline-flex justify-center text-sm font-semibold text-acai-700 py-2">
+          <Link href="/produtos/" className="mt-2 w-full inline-flex justify-center text-sm font-semibold text-coral-700 py-2">
             Continuar comprando
           </Link>
           <button

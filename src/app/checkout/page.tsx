@@ -48,7 +48,7 @@ function proximosDias() {
 }
 
 const campo =
-  "w-full bg-creme border border-linha rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-acai-600 focus:ring-2 focus:ring-acai-100";
+  "w-full bg-creme border border-linha rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-coral-600 focus:ring-2 focus:ring-coral-100";
 
 const STEPS = [
   { id: "dados", label: "Seus dados", icon: User },
@@ -76,7 +76,7 @@ export default function Checkout() {
     return (
       <main className="px-4 py-10 max-w-lg mx-auto w-full">
         <div className="bg-white rounded-3xl border border-linha p-6 text-center">
-          <div className="w-16 h-16 mx-auto rounded-full bg-mata-100 text-mata flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto rounded-full bg-coral-100 text-coral-700 flex items-center justify-center">
             <CheckCircle2 size={36} />
           </div>
           <h1 className="text-2xl font-black mt-4">Pedido #{feito.numero} recebido!</h1>
@@ -92,17 +92,17 @@ export default function Checkout() {
                   navigator.clipboard?.writeText(TENANT.pix);
                   toast("Chave Pix copiada");
                 }}
-                className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-acai-700"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-coral-700"
               >
                 <Copy size={15} /> Copiar código Pix
               </button>
             </div>
           )}
           <div className="mt-6 grid gap-2">
-            <Link href="/pedidos/" className="bg-noite text-ouro-400 font-bold text-sm px-5 py-3 rounded-xl">
+            <Link href="/pedidos/" className="bg-confianca-900 text-coral-400 font-bold text-sm px-5 py-3 rounded-xl">
               Acompanhar pedido
             </Link>
-            <Link href="/" className="text-sm font-semibold text-acai-700 py-2">
+            <Link href="/" className="text-sm font-semibold text-coral-700 py-2">
               Voltar ao início
             </Link>
           </div>
@@ -115,7 +115,7 @@ export default function Checkout() {
     return (
       <main className="px-4 py-20 text-center">
         <p className="text-sm text-cinza">Sua sacola está vazia.</p>
-        <Link href="/produtos/" className="inline-flex mt-4 bg-noite text-ouro-400 font-bold text-sm px-5 py-3 rounded-xl">
+        <Link href="/produtos/" className="inline-flex mt-4 bg-confianca-900 text-coral-400 font-bold text-sm px-5 py-3 rounded-xl">
           Ver produtos
         </Link>
       </main>
@@ -157,9 +157,9 @@ export default function Checkout() {
                   className={clsx(
                     "w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all",
                     concluido
-                      ? "bg-mata text-mata border border-mata/50"
+                      ? "bg-mata text-coral-700 border border-vermelho-700/50"
                       : ativo
-                      ? "bg-acai-700 text-white shadow-lg shadow-acai-700/30"
+                      ? "bg-coral-700 text-white shadow-lg shadow-coral-700/30"
                       : "bg-creme text-cinza border border-linha"
                   )}
                 >
@@ -168,7 +168,7 @@ export default function Checkout() {
                 <span
                   className={clsx(
                     "text-xs font-semibold leading-tight",
-                    concluido ? "text-mata" : ativo ? "text-acai-700" : "text-cinza"
+                    concluido ? "text-coral-700" : ativo ? "text-coral-700" : "text-cinza"
                   )}
                 >
                   {s.label}
@@ -177,7 +177,7 @@ export default function Checkout() {
                   <div
                     className={clsx(
                       "h-1 w-8 flex items-center",
-                      concluido ? "bg-acai-700" : "bg-linha"
+                      concluido ? "bg-coral-700" : "bg-linha"
                     )}
                   />
                 )}
@@ -190,7 +190,7 @@ export default function Checkout() {
         </p>
       </div>
 
-      <Link href="/carrinho/" className="flex items-center gap-1 text-sm font-semibold text-cinza hover:text-acai-700 mb-4">
+      <Link href="/carrinho/" className="flex items-center gap-1 text-sm font-semibold text-cinza hover:text-coral-700 mb-4">
         <ChevronLeft size={18} /> Sacola
       </Link>
 
@@ -200,7 +200,7 @@ export default function Checkout() {
             <div className="lg:col-span-8 space-y-4">
               <section className="bg-white rounded-2xl border border-linha p-5">
                 <h2 className="text-sm font-bold flex items-center gap-2 mb-4">
-                  <User size={17} className="text-acai-600" /> Seus dados
+                  <User size={17} className="text-coral-600" /> Seus dados
                 </h2>
                 <p className="text-xs text-cinza mb-4">
                   Sem cadastro obrigatório. Compra como visitante e acompanhe pelo WhatsApp.
@@ -256,7 +256,7 @@ export default function Checkout() {
             <div className="lg:col-span-8 space-y-4">
               <section className="bg-white rounded-2xl border border-linha p-5">
                 <h2 className="text-sm font-bold flex items-center gap-2 mb-4">
-                  <MapPin size={17} className="text-acai-600" /> Entrega
+                  <MapPin size={17} className="text-coral-600" /> Entrega
                 </h2>
                 <div className="grid sm:grid-cols-3 gap-3">
                   <label className="block sm:col-span-2 text-xs font-semibold text-cinza space-y-1.5">
@@ -295,14 +295,14 @@ export default function Checkout() {
                       className={clsx(
                         "w-16 shrink-0 rounded-xl border py-2 text-center transition-all",
                         dia === d.chave
-                          ? "bg-acai-700 border-acai-700 text-white"
-                          : "bg-white border-linha text-tinta hover:border-acai-200"
+                          ? "bg-coral-700 border-coral-700 text-white"
+                          : "bg-white border-linha text-tinta hover:border-coral-200"
                       )}
                     >
                       <span
                         className={clsx(
                           "block text-[11px] uppercase font-semibold",
-                          dia === d.chave ? "text-ouro-400" : "text-cinza"
+                          dia === d.chave ? "text-coral-400" : "text-cinza"
                         )}
                       >
                         {d.dia}
@@ -318,7 +318,7 @@ export default function Checkout() {
                         className={clsx(
                           "px-4 rounded-xl border text-sm font-semibold",
                           turno === t
-                            ? "bg-acai-700 border-acai-700 text-white"
+                            ? "bg-coral-700 border-coral-700 text-white"
                             : "bg-white border-linha text-cinza"
                         )}
                       >
@@ -357,7 +357,7 @@ export default function Checkout() {
             <div className="lg:col-span-8 space-y-4">
               <section className="bg-white rounded-2xl border border-linha p-5">
                 <h2 className="text-sm font-bold flex items-center gap-2 mb-4">
-                  <ShieldCheck size={17} className="text-acai-600" /> Pagamento
+                  <ShieldCheck size={17} className="text-coral-600" /> Pagamento
                 </h2>
                 <p className="text-xs text-cinza mb-4">
                   Conexão segura e criptografada. Seus dados estão protegidos.
@@ -370,11 +370,11 @@ export default function Checkout() {
                       className={clsx(
                         "text-left rounded-xl border p-3.5 transition-all",
                         pagamento === id
-                          ? "border-acai-600 bg-acai-50 ring-2 ring-acai-100"
-                          : "border-linha hover:border-acai-200"
+                          ? "border-coral-600 bg-coral-50 ring-2 ring-acai-100"
+                          : "border-linha hover:border-coral-200"
                       )}
                     >
-                      <Icon size={20} className={pagamento === id ? "text-acai-700" : "text-cinza"} />
+                      <Icon size={20} className={pagamento === id ? "text-coral-700" : "text-cinza"} />
                       <p className="text-sm font-bold mt-2">{id}</p>
                       <p className="text-xs text-cinza">{detalhe}</p>
                     </button>
@@ -382,16 +382,16 @@ export default function Checkout() {
                 </div>
                 {pagamento === "Pix" && (
                   <div className="mt-4 bg-creme rounded-xl p-4 border border-linha">
-                    <div className="flex items-center gap-2 text-xs text-acai-700">
-                      <QrCode size={14} className="text-acai-700" />
+                    <div className="flex items-center gap-2 text-xs text-coral-700">
+                      <QrCode size={14} className="text-coral-700" />
                       <span>Pagamento via Pix – aprovação na hora</span>
                     </div>
                   </div>
                 )}
                 {pagamento === "Na entrega" && (
                   <div className="mt-4 bg-creme rounded-xl p-4 border border-linha">
-                    <div className="flex items-center gap-2 text-xs text-acai-700">
-                      <Truck size={14} className="text-acai-700" />
+                    <div className="flex items-center gap-2 text-xs text-coral-700">
+                      <Truck size={14} className="text-coral-700" />
                       <span>Pague ao receber – dinheiro ou cartão</span>
                     </div>
                   </div>
@@ -452,7 +452,7 @@ function ResumoPedido({ r, cupom, setCupom }: { r: any; cupom: string; setCupom:
       </ul>
       <div className="mt-4 flex gap-2">
         <input
-          className="flex-1 bg-white border border-linha rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-acai-600 focus:ring-2 focus:ring-acai-100"
+          className="flex-1 bg-white border border-linha rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-coral-600 focus:ring-2 focus:ring-coral-100"
           placeholder="Cupom (ex.: LAR10)"
           value={cupom}
           onChange={(e: any) => setCupom(e.target.value)}
@@ -461,7 +461,7 @@ function ResumoPedido({ r, cupom, setCupom }: { r: any; cupom: string; setCupom:
           onClick={() => {
             toast(cupom.toUpperCase() === "LAR10" ? "Cupom LAR10 aplicado!" : "Cupom inválido");
           }}
-          className="px-4 py-3 rounded-xl bg-noite text-ouro-400 font-bold shadow-sm hover:bg-acai-700 active:scale-95"
+          className="px-4 py-3 rounded-xl bg-confianca-900 text-coral-400 font-bold shadow-sm hover:bg-coral-700 active:scale-95"
         >
           Aplicar
         </button>
@@ -472,19 +472,19 @@ function ResumoPedido({ r, cupom, setCupom }: { r: any; cupom: string; setCupom:
           <dd>{brl(r.subtotal)}</dd>
         </div>
         {r.desconto > 0 && (
-          <div className="flex justify-between text-mata font-semibold">
+          <div className="flex justify-between text-coral-700 font-semibold">
             <dt>Cupom LAR10 (−10%)</dt>
             <dd>− {brl(r.desconto)}</dd>
           </div>
         )}
         <div className="flex justify-between">
           <dt className="text-cinza">Entrega</dt>
-          <dd>{r.frete ? brl(r.frete) : <span className="text-mata font-bold">Grátis</span>}</dd>
+          <dd>{r.frete ? brl(r.frete) : <span className="text-coral-700 font-bold">Grátis</span>}</dd>
         </div>
       </dl>
       <div className="flex justify-between font-black text-lg mt-4 pt-4 border-t border-linha">
         <span>Total</span>
-        <span className="text-acai-800">{brl(r.total)}</span>
+        <span className="text-coral-800">{brl(r.total)}</span>
       </div>
     </>
   );

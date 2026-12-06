@@ -26,8 +26,8 @@ export function Toaster() {
         texto ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
       }`}
     >
-      <div className="flex items-center gap-2 bg-noite text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-ouro-500/40">
-        <CheckCircle2 size={18} className="text-ouro-400" />
+      <div className="flex items-center gap-2 bg-confianca-900 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-coral-500/40">
+        <CheckCircle2 size={18} className="text-coral-400" />
         {texto}
       </div>
     </div>

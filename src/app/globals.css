@@ -37,7 +37,7 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-  .texto-ouro {
+  .texto-coral-600 {
     background: linear-gradient(180deg, #fee797 0%, #fbcf48 45%, #dba540 100%);
     -webkit-background-clip: text;
     background-clip: text;

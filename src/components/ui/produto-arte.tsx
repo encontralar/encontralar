@@ -18,7 +18,7 @@ export function ProdutoArte({ produto, className, grande, mini }: { produto: Pro
       </svg>
       <span
         className={clsx(
-          "relative rounded-full border border-ouro-400/50 bg-black/15 backdrop-blur-[2px] flex items-center justify-center text-ouro-300 shadow-[0_8px_24px_rgba(0,0,0,0.25)]",
+          "relative rounded-full border border-coral-400/50 bg-black/15 backdrop-blur-[2px] flex items-center justify-center text-coral-200 shadow-[0_8px_24px_rgba(0,0,0,0.25)]",
           grande ? "w-36 h-36" : mini ? "w-11 h-11" : "w-[4.5rem] h-[4.5rem]"
         )}
       >

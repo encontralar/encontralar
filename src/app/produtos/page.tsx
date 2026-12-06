@@ -26,7 +26,7 @@ function Catalogo() {
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar no catálogo"
-            className="w-full bg-white border border-linha text-sm pl-10 pr-4 py-3 rounded-xl focus:outline-none focus:border-acai-600 focus:ring-2 focus:ring-acai-100"
+            className="w-full bg-white border border-linha text-sm pl-10 pr-4 py-3 rounded-xl focus:outline-none focus:border-coral-600 focus:ring-2 focus:ring-coral-100"
           />
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-cinza" size={18} />
         </div>
@@ -40,7 +40,7 @@ function Catalogo() {
             onClick={() => setCategoria(c)}
             className={clsx(
               "px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all",
-              categoria === c ? "bg-noite text-ouro-400" : "bg-white text-cinza border border-linha hover:text-acai-700"
+              categoria === c ? "bg-confianca-900 text-coral-400" : "bg-white text-cinza border border-linha hover:text-coral-700"
             )}
           >
             {c}
@@ -49,8 +49,8 @@ function Catalogo() {
       </div>
 
       {lista.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-acai-200">
-          <Search size={32} className="mx-auto text-acai-200" />
+        <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-coral-200">
+          <Search size={32} className="mx-auto text-coral-200" />
           <p className="text-sm text-cinza mt-2">Nada encontrado para “{busca}”.</p>
         </div>
       ) : (

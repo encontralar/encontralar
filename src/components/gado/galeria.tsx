@@ -38,7 +38,7 @@ export function GaleriaGado() {
             key={g.foto}
             onClick={() => setAberta(i)}
             className={clsx(
-              "group relative overflow-hidden rounded-2xl bg-noite-800",
+              "group relative overflow-hidden rounded-2xl bg-confianca-900-800",
               i === 0 && "col-span-2 row-span-2",
               i === 3 && "row-span-2"
             )}
@@ -49,16 +49,16 @@ export function GaleriaGado() {
               sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
               className="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-noite/80 via-noite/0 to-noite/0 opacity-90" />
+            <div className="absolute inset-0 bg-gradient-to-t from-noite/80 via-noite/0 to-confianca-900/0 opacity-90" />
             <span className="absolute left-3 bottom-3 right-10 text-left text-xs sm:text-sm font-semibold text-white">{g.legenda}</span>
-            <Expand size={16} className="absolute right-3 bottom-3 text-ouro-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <Expand size={16} className="absolute right-3 bottom-3 text-coral-400 opacity-0 group-hover:opacity-100 transition-opacity" />
           </button>
         ))}
       </div>
 
       {atual && aberta !== null && (
         <div
-          className="fixed inset-0 z-50 bg-noite/95 backdrop-blur-sm flex flex-col"
+          className="fixed inset-0 z-50 bg-confianca-900/95 backdrop-blur-sm flex flex-col"
           role="dialog"
           aria-modal="true"
           aria-label={atual.legenda}
@@ -66,7 +66,7 @@ export function GaleriaGado() {
         >
           <div className="flex items-center justify-between px-4 sm:px-8 py-4 text-white">
             <span className="text-sm">
-              <span className="font-bold text-ouro-400">{aberta + 1}</span>
+              <span className="font-bold text-coral-400">{aberta + 1}</span>
               <span className="text-white/50"> / {GALERIA.length}</span>
               <span className="ml-3 font-semibold">{atual.legenda}</span>
             </span>
@@ -98,7 +98,7 @@ export function GaleriaGado() {
                   e.stopPropagation();
                   mover(d);
                 }}
-                className={clsx("absolute top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-ouro-400 hover:text-noite text-white flex items-center justify-center transition-colors", pos)}
+                className={clsx("absolute top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-coral-400 hover:text-coral-600 text-white flex items-center justify-center transition-colors", pos)}
               >
                 <Icon size={22} />
               </button>

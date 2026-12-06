@@ -1,19 +1,19 @@
 import React from "react";
 import clsx from "clsx";
 
-export type BadgeVariant = "acai" | "ouro" | "noite" | "mata" | "alerta" | "muted";
+export type BadgeVariant = "coral" | "vermelho" | "confianca" | "azul" | "alerta" | "muted";
 
 const variantes: Record<BadgeVariant, string> = {
-  acai: "bg-acai-100 text-acai-700 border border-acai-200",
-  ouro: "bg-ouro-100 text-ouro-700 border border-ouro-300",
-  noite: "bg-noite text-ouro-400",
-  mata: "bg-mata-100 text-mata border border-[#B7E1CD]",
+  acai: "bg-acai-100 text-coral-700 border border-coral-200",
+  ouro: "bg-coral-100 text-coral-700 border border-coral-300",
+  noite: "bg-confianca-900 text-coral-400",
+  mata: "bg-coral-100 text-coral-700 border border-[#B7E1CD]",
   alerta: "bg-[#FCE8E6] text-alerta border border-[#FAD2CF]",
   muted: "bg-creme text-cinza border border-linha",
 };
 
 export function Badge({
-  variant = "acai",
+  variant = "coral",
   icon,
   className,
   children,

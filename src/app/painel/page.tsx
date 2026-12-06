@@ -18,7 +18,7 @@ const VENDAS_MES = [
   { nome: "Frutas", valor: 4200 },
 ];
 
-const corEtapa = { Recebido: "ouro", Separando: "acai", "Saiu para entrega": "noite", Entregue: "mata" } as const;
+const corEtapa = { Recebido: "coral", Separando: "coral", "Saiu para entrega": "confianca", Entregue: "coral" } as const;
 
 export default function Painel() {
   const pedidos = pedidosStore.use();
@@ -38,28 +38,28 @@ export default function Painel() {
     <main className="px-4 sm:px-6 lg:px-12 py-6 pb-12">
       <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
         <div>
-          <p className="text-xs font-bold tracking-[0.2em] uppercase text-acai-600">Painel do sítio</p>
+          <p className="text-xs font-bold tracking-[0.2em] uppercase text-coral-600">Painel do sítio</p>
           <h1 className="text-2xl font-black">Bom dia, Nova Canaã</h1>
         </div>
-        <Badge variant="ouro">Visão do produtor · Nova Canaã</Badge>
+        <Badge variant="coral">Visão do produtor · Nova Canaã</Badge>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {kpis.map(({ icon: Icon, rotulo, valor, extra }, i) => (
-          <div key={rotulo} className={clsx("rounded-2xl p-4 border", i === 0 ? "bg-noite text-white border-noite" : "bg-white border-linha")}>
+          <div key={rotulo} className={clsx("rounded-2xl p-4 border", i === 0 ? "bg-confianca-900 text-white border-noite" : "bg-white border-linha")}>
             <div className="flex items-center justify-between">
               <span className={clsx("text-xs", i === 0 ? "text-white/60" : "text-cinza")}>{rotulo}</span>
-              <Icon size={18} className={i === 0 ? "text-ouro-400" : "text-acai-600"} />
+              <Icon size={18} className={i === 0 ? "text-coral-400" : "text-coral-600"} />
             </div>
             <p className="text-2xl font-black mt-1.5">{valor}</p>
-            <p className={clsx("text-[11px] mt-0.5", i === 0 ? "text-ouro-300" : "text-cinza")}>{extra}</p>
+            <p className={clsx("text-[11px] mt-0.5", i === 0 ? "text-coral-200" : "text-cinza")}>{extra}</p>
           </div>
         ))}
       </div>
 
       <div className="grid lg:grid-cols-12 gap-4 mt-4 items-start">
         <section className="lg:col-span-8 bg-white rounded-2xl border border-linha p-5">
-          <h2 className="font-bold mb-3 flex items-center gap-2"><Package size={17} className="text-acai-600" /> Pedidos</h2>
+          <h2 className="font-bold mb-3 flex items-center gap-2"><Package size={17} className="text-coral-600" /> Pedidos</h2>
           <div className="overflow-x-auto -mx-5 px-5">
             <table className="w-full text-sm min-w-[640px]">
               <thead>
@@ -82,7 +82,7 @@ export default function Painel() {
                     </td>
                     <td className="py-3">
                       <span className="inline-flex items-center gap-1 text-xs text-cinza">
-                        {p.canal === "WhatsApp" ? <MessageCircle size={13} className="text-mata" /> : <ShoppingBag size={13} className="text-acai-600" />}
+                        {p.canal === "WhatsApp" ? <MessageCircle size={13} className="text-coral-700" /> : <ShoppingBag size={13} className="text-coral-600" />}
                         {p.canal}
                       </span>
                     </td>
@@ -95,7 +95,7 @@ export default function Painel() {
                             avancar(p.numero);
                             toast(`#${p.numero} → ${ETAPAS[ETAPAS.indexOf(p.etapa) + 1]}`);
                           }}
-                          className="inline-flex items-center gap-0.5 text-xs font-bold text-acai-700 hover:bg-acai-50 px-2 py-1.5 rounded-lg"
+                          className="inline-flex items-center gap-0.5 text-xs font-bold text-coral-700 hover:bg-coral-50 px-2 py-1.5 rounded-lg"
                         >
                           Avançar <ChevronRight size={14} />
                         </button>
@@ -115,8 +115,8 @@ export default function Painel() {
               {VENDAS_MES.map((v) => (
                 <li key={v.nome}>
                   <div className="flex justify-between text-xs mb-1"><span className="font-semibold">{v.nome}</span><span className="text-cinza">{brl(v.valor)}</span></div>
-                  <div className="h-2 rounded-full bg-acai-50 overflow-hidden">
-                    <div className="h-full rounded-full bg-gradient-to-r from-acai-700 to-acai-600" style={{ width: `${(v.valor / max) * 100}%` }} />
+                  <div className="h-2 rounded-full bg-coral-50 overflow-hidden">
+                    <div className="h-full rounded-full bg-gradient-to-r from-coral-700 to-coral-600" style={{ width: `${(v.valor / max) * 100}%` }} />
                   </div>
                 </li>
               ))}
@@ -124,21 +124,21 @@ export default function Painel() {
           </section>
 
           <section className="bg-white rounded-2xl border border-linha p-5">
-            <h2 className="font-bold mb-3 flex items-center gap-2"><AlertTriangle size={17} className="text-ouro-600" /> Estoque baixo</h2>
+            <h2 className="font-bold mb-3 flex items-center gap-2"><AlertTriangle size={17} className="text-coral-600" /> Estoque baixo</h2>
             <ul className="space-y-2 text-sm">
               {baixo.map((p) => (
                 <li key={p.id} className="flex justify-between">
-                  <span className="flex items-center gap-2"><IconeProduto id={p.id} size={16} className="text-acai-600" />{p.nome}</span>
-                  <span className={clsx("font-bold", p.estoque < 20 ? "text-alerta" : "text-ouro-700")}>{qtdUnidade(p.estoque, p.unidade.split(" ")[0])}</span>
+                  <span className="flex items-center gap-2"><IconeProduto id={p.id} size={16} className="text-coral-600" />{p.nome}</span>
+                  <span className={clsx("font-bold", p.estoque < 20 ? "text-alerta" : "text-coral-700")}>{qtdUnidade(p.estoque, p.unidade.split(" ")[0])}</span>
                 </li>
               ))}
             </ul>
           </section>
         </div>
 
-        <section className="lg:col-span-12 bg-noite text-white rounded-2xl p-5">
+        <section className="lg:col-span-12 bg-confianca-900 text-white rounded-2xl p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 className="font-bold flex items-center gap-2"><Scale size={17} className="text-ouro-400" /> Pesagens de hoje · Agropeso</h2>
+            <h2 className="font-bold flex items-center gap-2"><Scale size={17} className="text-coral-400" /> Pesagens de hoje · Agropeso</h2>
             <span className="text-xs text-white/50">Balança 01 · Curral</span>
           </div>
           <div className="overflow-x-auto">
@@ -153,7 +153,7 @@ export default function Painel() {
                 {PESAGENS_HOJE.map((p) => (
                   <tr key={p.brinco} className="border-t border-white/10">
                     <td className="py-2.5 text-white/60">{p.hora}</td>
-                    <td className="py-2.5 font-bold text-ouro-400">{p.brinco}</td>
+                    <td className="py-2.5 font-bold text-coral-400">{p.brinco}</td>
                     <td className="py-2.5">{p.lote}</td>
                     <td className="py-2.5">{p.raca}</td>
                     <td className="py-2.5 text-right">{kg(p.pesoKg, 1)}</td>

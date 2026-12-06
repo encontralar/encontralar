@@ -15,7 +15,7 @@ export function Quantidade({
     <div className="inline-flex items-center rounded-xl border border-linha bg-white">
       <button
         onClick={() => onChange(Math.max(min, valor - 1))}
-        className="w-9 h-9 flex items-center justify-center text-acai-700 hover:bg-acai-50 rounded-l-xl"
+        className="w-9 h-9 flex items-center justify-center text-coral-700 hover:bg-coral-50 rounded-l-xl"
         aria-label="Diminuir"
       >
         <Minus size={16} />
@@ -26,7 +26,7 @@ export function Quantidade({
       </span>
       <button
         onClick={() => onChange(valor + 1)}
-        className="w-9 h-9 flex items-center justify-center text-acai-700 hover:bg-acai-50 rounded-r-xl"
+        className="w-9 h-9 flex items-center justify-center text-coral-700 hover:bg-coral-50 rounded-r-xl"
         aria-label="Aumentar"
       >
         <Plus size={16} />

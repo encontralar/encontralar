@@ -23,7 +23,7 @@ export default function Pedidos() {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-black">Pedido #{p.numero}</span>
-                    <Badge variant={p.canal === "WhatsApp" ? "mata" : "acai"} icon={p.canal === "WhatsApp" ? <MessageCircle size={11} /> : <ShoppingBag size={11} />}>
+                    <Badge variant={p.canal === "WhatsApp" ? "coral" : "coral"} icon={p.canal === "WhatsApp" ? <MessageCircle size={11} /> : <ShoppingBag size={11} />}>
                       {p.canal}
                     </Badge>
                   </div>
@@ -31,7 +31,7 @@ export default function Pedidos() {
                   <p className="text-sm mt-2">{p.itens}</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-black text-lg text-acai-800">{brl(p.total)}</p>
+                  <p className="font-black text-lg text-coral-800">{brl(p.total)}</p>
                   <p className="text-xs text-cinza">{p.pagamento}</p>
                 </div>
               </div>
@@ -41,11 +41,11 @@ export default function Pedidos() {
                   const feito = i <= etapa;
                   return (
                     <li key={nome} className="relative flex flex-col items-center text-center">
-                      {i > 0 && <span className={clsx("absolute top-4 right-1/2 w-full h-0.5", feito ? "bg-acai-600" : "bg-linha")} />}
+                      {i > 0 && <span className={clsx("absolute top-4 right-1/2 w-full h-0.5", feito ? "bg-coral-600" : "bg-linha")} />}
                       <span
                         className={clsx(
                           "relative z-10 w-8 h-8 rounded-full flex items-center justify-center",
-                          i === etapa ? "bg-ouro-400 text-noite ring-4 ring-ouro-100" : feito ? "bg-acai-600 text-white" : "bg-linha text-cinza"
+                          i === etapa ? "bg-coral-400 text-coral-600 ring-4 ring-ouro-100" : feito ? "bg-coral-600 text-white" : "bg-linha text-cinza"
                         )}
                       >
                         <Icon size={15} />

@@ -22,7 +22,7 @@ function Detalhe() {
 
   return (
     <main className="px-4 sm:px-6 lg:px-12 py-6">
-      <button onClick={() => router.back()} className="flex items-center gap-1 text-sm font-semibold text-cinza hover:text-acai-700 mb-4">
+      <button onClick={() => router.back()} className="flex items-center gap-1 text-sm font-semibold text-cinza hover:text-coral-700 mb-4">
         <ChevronLeft size={18} /> Voltar
       </button>
 
@@ -33,9 +33,9 @@ function Detalhe() {
 
         <div className="lg:col-span-6">
           <div className="flex flex-wrap gap-2">
-            <Badge variant="acai">{produto.categoria}</Badge>
-            <Badge variant="mata" icon={<Leaf size={11} />}>Produzido no sítio</Badge>
-            {produto.destaque && <Badge variant="ouro">★ Mais vendido</Badge>}
+            <Badge variant="coral">{produto.categoria}</Badge>
+            <Badge variant="coral" icon={<Leaf size={11} />}>Produzido no sítio</Badge>
+            {produto.destaque && <Badge variant="coral">★ Mais vendido</Badge>}
           </div>
           <h1 className="text-2xl sm:text-3xl font-black mt-3">{produto.nome}</h1>
           <p className="text-cinza mt-2 leading-relaxed">{produto.descricao}</p>
@@ -44,7 +44,7 @@ function Detalhe() {
             <div className="flex items-end justify-between gap-4">
               <div>
                 <span className="text-xs text-cinza">Preço por {produto.unidade}</span>
-                <p className="text-3xl font-black text-acai-800">
+                <p className="text-3xl font-black text-coral-800">
                   {brl(produto.preco)}
                 </p>
               </div>
@@ -83,10 +83,10 @@ function Detalhe() {
           </div>
 
           <ul className="grid grid-cols-2 gap-3 mt-5 text-sm">
-            <li className="flex items-center gap-2 text-cinza"><Calendar size={17} className="text-acai-600" />{produto.safra}</li>
-            <li className="flex items-center gap-2 text-cinza"><Package size={17} className="text-acai-600" />{qtdUnidade(produto.estoque, produto.unidade)} em estoque</li>
-            <li className="flex items-center gap-2 text-cinza"><Truck size={17} className="text-acai-600" />Entrega {TENANT.prazoEntrega}</li>
-            <li className="flex items-center gap-2 text-cinza"><ShieldCheck size={17} className="text-acai-600" />Troca se chegar com problema</li>
+            <li className="flex items-center gap-2 text-cinza"><Calendar size={17} className="text-coral-600" />{produto.safra}</li>
+            <li className="flex items-center gap-2 text-cinza"><Package size={17} className="text-coral-600" />{qtdUnidade(produto.estoque, produto.unidade)} em estoque</li>
+            <li className="flex items-center gap-2 text-cinza"><Truck size={17} className="text-coral-600" />Entrega {TENANT.prazoEntrega}</li>
+            <li className="flex items-center gap-2 text-cinza"><ShieldCheck size={17} className="text-coral-600" />Troca se chegar com problema</li>
           </ul>
         </div>
       </div>

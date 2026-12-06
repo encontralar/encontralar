@@ -28,7 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           rel="stylesheet"
         />
       </head>
-      <body className="bg-creme text-tinta font-sans min-h-screen flex flex-col selection:bg-acai-600 selection:text-white">
+      <body className="bg-creme text-tinta font-sans min-h-screen flex flex-col selection:bg-coral-600 selection:text-white">
         <AppBar />
         <div className="flex-1 flex flex-col">{children}</div>
         <Rodape />
