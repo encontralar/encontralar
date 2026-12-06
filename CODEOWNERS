@@ -1,0 +1,24 @@
+# CODEOWNERS — EncontraLar Web (loja)
+
+# Donos gerais
+*                                           @lu4nn3ry @dev-frontend @dev-core
+
+# Frontend — páginas e componentes
+/src/app/                                   @dev-frontend @lu4nn3ry
+/src/components/                            @dev-frontend @lu4nn3ry
+/src/lib/                                   @dev-core @lu4nn3ry
+
+# Configurações de build
+next.config.mjs                             @dev-frontend
+tailwind.config.js                          @dev-design @dev-frontend
+package.json                                @dev-frontend
+
+# Testes
+e2e/                                        @qa @dev-frontend
+src/**/__tests__/                           @qa @dev-frontend
+vitest.config.mjs                           @qa @dev-frontend
+playwright.config.ts                        @qa @dev-frontend
+
+# Documentação
+docs/                                       @product @dev-frontend
+README.md                                   @product
