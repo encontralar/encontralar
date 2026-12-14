@@ -551,7 +551,8 @@
   const wa = { state: "start", item: null };
   function waMsg(text, dir = "in") {
     const el = document.createElement("div");
-    el.className = `msg ${dir}`; el.innerHTML = `${text}<time>${now()}</time>`;
+    el.className = `msg ${dir}`; el.textContent = text;
+    const t = document.createElement("time"); t.textContent = now(); el.append(t);
     $("#wa-body").append(el); $("#wa-body").scrollTop = 1e6;
   }
   function waQuick(opts) {

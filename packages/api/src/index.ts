@@ -15,7 +15,15 @@ const app = express();
 const PORT = process.env.PORT || 8000;
 
 app.use(helmet());
-app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
+
+// CORS fail-closed: sem CORS_ORIGIN configurado o middleware nao e montado
+// (apenas same-origin). Com CORS_ORIGIN, aceita lista separada por virgulas.
+const corsOrigin = process.env.CORS_ORIGIN?.split(',').map((o) => o.trim()).filter(Boolean);
+// Nao usar cors() sem origin: o default do pacote e '*' (CWE-942).
+if (corsOrigin?.length) {
+  app.use(cors({ origin: corsOrigin }));
+}
+
 app.use(express.json());
 
 // Health check
@@ -34,7 +42,7 @@ app.use(errorHandler);
 
 if (require.main === module) {
   app.listen(PORT, () => {
-    console.log(`🚀 EncontraLar API rodando na porta ${PORT}`);
+    console.log(`ðŸš€ EncontraLar API rodando na porta ${PORT}`);
   });
 }
 
