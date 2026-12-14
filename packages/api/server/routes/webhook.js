@@ -27,10 +27,11 @@ webhookRouter.get('/', (req, res) => {
 
   if (mode === 'subscribe' && token === process.env.WA_VERIFY_TOKEN) {
     console.log('Webhook verified');
-    // Echo apenas se for uma string curta; text/plain evita refletir HTML
-    // executavel (CWE-79). Meta espera o challenge verbatim no corpo.
-    if (typeof challenge === 'string' && challenge.length > 0 && challenge.length <= 512) {
-      return res.type('text/plain').status(200).send(challenge);
+    // Echo apenas se for um token curto alfanumerico (formato real do Meta);
+    // text/plain evita refletir HTML executavel (CWE-79); outro valor -> 403.
+    if (typeof challenge === 'string' && /^[A-Za-z0-9_-]{1,512}$/.test(challenge)) {
+      res.set('Content-Type', 'text/plain; charset=utf-8');
+      return res.status(200).send(challenge);
     }
   }
 
