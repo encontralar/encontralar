@@ -27,7 +27,8 @@ webhookRouter.get('/', (req, res) => {
 
   if (mode === 'subscribe' && token === process.env.WA_VERIFY_TOKEN) {
     console.log('Webhook verified');
-    return res.status(200).send(challenge);
+    // text/plain evita que o challenge refletido seja interpretado como HTML (XSS refletido)
+    return res.status(200).type('text/plain').send(challenge);
   }
 
   return res.sendStatus(403);
