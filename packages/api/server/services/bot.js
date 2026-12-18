@@ -4,8 +4,11 @@ import { sendWhatsAppMessage } from './whatsapp.js';
  * Bot auto-reply rules.
  * Returns a reply string if the bot should respond, or null to let a human handle it.
  */
+const MAX_INPUT_LENGTH = 200;
+
 export function getBotReply(text) {
-  const lower = text.toLowerCase().trim();
+  // Limita o tamanho da entrada para evitar ReDoS em expressões regulares com dados não controlados
+  const lower = String(text ?? '').toLowerCase().trim().slice(0, MAX_INPUT_LENGTH);
 
   // Saudações
   if (/^(oi|olá|ola|bom dia|boa tarde|boa noite|hey|hello|hi)\b/.test(lower)) {
