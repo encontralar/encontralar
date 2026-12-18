@@ -449,6 +449,7 @@
   const fmt1 = v => v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const now = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
   function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2400); }
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // Abas principais
   function openTab(id) {
@@ -551,7 +552,9 @@
   const wa = { state: "start", item: null };
   function waMsg(text, dir = "in") {
     const el = document.createElement("div");
-    el.className = `msg ${dir}`; el.innerHTML = `${text}<time>${now()}</time>`;
+    el.className = `msg ${dir}`; el.append(text);
+    const time = document.createElement("time"); time.textContent = now();
+    el.append(time);
     $("#wa-body").append(el); $("#wa-body").scrollTop = 1e6;
   }
   function waQuick(opts) {
@@ -632,7 +635,7 @@
     const w = { hora: now(), brinco: $("#f-brinco").value, raca: $("#f-raca").value, sexo: $("#f-sexo").value, lote: $("#f-lote").value, kg: Math.round(reading * 10) / 10 };
     w.arr = w.kg / ARROBA_KG;
     weighings.unshift(w);
-    $("#weighings").innerHTML = weighings.map((x, i) => `<tr class="${i === 0 ? "flash" : ""}"><td>${x.hora}</td><td>${x.brinco}</td><td>${x.raca}</td><td>${x.sexo}</td><td>${x.lote}</td><td class="num">${fmt1(x.kg)} kg</td><td class="num">${fmt1(x.arr)} @</td></tr>`).join("");
+    $("#weighings").innerHTML = weighings.map((x, i) => `<tr class="${i === 0 ? "flash" : ""}"><td>${esc(x.hora)}</td><td>${esc(x.brinco)}</td><td>${esc(x.raca)}</td><td>${esc(x.sexo)}</td><td>${esc(x.lote)}</td><td class="num">${fmt1(x.kg)} kg</td><td class="num">${fmt1(x.arr)} @</td></tr>`).join("");
     const tot = weighings.reduce((s, x) => s + x.kg, 0), arr = tot / ARROBA_KG;
     $("#k-qtd").textContent = weighings.length;
     $("#k-med").textContent = `${fmt1(tot / weighings.length)} kg`;
@@ -641,10 +644,10 @@
     $("#label").innerHTML = `
       <div>
         <div>SÍTIO FAZENDA NOVA CANAÃ</div>
-        <div class="big">${w.brinco}</div>
-        <div>${w.raca.toUpperCase()} · ${w.sexo.toUpperCase()} · LOTE ${w.lote}</div>
+        <div class="big">${esc(w.brinco)}</div>
+        <div>${esc(w.raca.toUpperCase())} · ${esc(w.sexo.toUpperCase())} · LOTE ${esc(w.lote)}</div>
         <div>PESO: ${fmt1(w.kg)} KG · ${fmt1(w.arr)} @</div>
-        <div>${new Date().toLocaleDateString("pt-BR")} ${w.hora} · BAL 01</div>
+        <div>${new Date().toLocaleDateString("pt-BR")} ${esc(w.hora)} · BAL 01</div>
       </div><div class="barcode"></div>`;
     toast(`Etiqueta de ${w.brinco} enviada para a impressora Zebra`);
     brincoSeq++; $("#f-brinco").value = `NC-0${brincoSeq}`;
